@@ -1,0 +1,211 @@
+/* ==================== 魔塔版 ==================== */
+.tower-body {
+  background: #241812 url("assets/ai/bg_content_px.png") center/cover fixed;
+  min-height: 100vh;
+}
+.tower-body::before {
+  content: ""; position: fixed; inset: 0;
+  background: rgba(30, 18, 10, .18); pointer-events: none;
+}
+
+/* ---------- 标题画面 ---------- */
+#title {
+  position: fixed; inset: 0; z-index: 50;
+  display: none;
+  background: url("assets/ai/bg_cover_px.png") center/cover;
+}
+#title.on { display: flex; }
+.title-inner {
+  margin: auto; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 26px;
+}
+.title-sub { font-size: 20px; font-weight: 800; padding: 13px 34px; }
+.btn-big {
+  border: none; cursor: pointer;
+  font-family: "PixelBit"; font-size: 36px; color: #fff;
+  text-shadow: 2px 2px 0 var(--wood-d);
+  background: #6eae46; padding: 14px 60px;
+  animation: bob 1.6s ease-in-out infinite;
+}
+.btn-big:hover { filter: brightness(1.1); }
+.btn-link { font-size: 15px; color: #fff3d4; text-shadow: 1px 1px 0 #4a2e1e; }
+.btn-link:hover { color: var(--yellow); }
+
+/* ---------- 主界面 ---------- */
+#game {
+  position: relative; z-index: 1;
+  display: flex; gap: 34px; align-items: center; justify-content: center;
+  min-height: 100vh;
+  padding: 34px 20px 60px;
+}
+#board {
+  position: relative;
+  width: 572px; height: 572px;
+  border: 6px solid var(--wood-d);
+  outline: 6px solid var(--wood);
+  box-shadow: 0 0 0 12px var(--wood-d), 16px 20px 0 12px rgba(20, 10, 4, .45);
+  background: #111;
+}
+.cell {
+  position: absolute; width: 52px; height: 52px;
+  background-size: cover; image-rendering: pixelated;
+}
+.cell img { width: 52px; height: 52px; display: block; image-rendering: pixelated; }
+.cell .npcimg { height: 60px; width: auto; margin-top: -10px; margin-left: 4px; }
+#player {
+  position: absolute; width: 52px; height: 52px; z-index: 5;
+  image-rendering: pixelated;
+  transition: left .14s ease, top .14s ease;
+  animation: bob 1.4s ease-in-out infinite;
+}
+
+/* 格子定位由 JS 设置 left/top —— 用 nth-child 不行，直接在 JS 里算 */
+.cell { left: 0; top: 0; }
+
+/* ---------- 侧栏 ---------- */
+#side { width: 300px; }
+.hudbox { padding: 20px 22px; font-size: 15px; }
+#floorname {
+  font-family: "PixelBit"; font-size: 22px; color: var(--wood-d);
+  margin-bottom: 12px;
+}
+.hpbar {
+  height: 20px; background: #3a2214; border: 2px solid var(--wood-d);
+  border-radius: 4px; position: relative; overflow: hidden;
+}
+#hpfill {
+  height: 100%; width: 100%;
+  background: repeating-linear-gradient(90deg, #e05050 0 12px, #c03838 12px 13px);
+  transition: width .3s;
+}
+#hpnum {
+  position: absolute; inset: 0; text-align: center;
+  font-family: "PixelBit"; font-size: 15px; color: #fff;
+  text-shadow: 1px 1px 0 var(--wood-d); line-height: 18px;
+}
+.stats { display: flex; gap: 12px; margin-top: 14px; }
+.stats > div, .keys > div {
+  flex: 1; background: #fae6be; border: 2px solid var(--wood-d);
+  border-radius: 5px; padding: 6px 4px; text-align: center;
+}
+.stats img, .keys img { width: 26px; height: 26px; image-rendering: pixelated; display: block; margin: 0 auto 3px; }
+.stats b, .keys b { font-family: "PixelBit"; font-size: 19px; color: var(--wood-d); display: block; }
+.stats span { font-size: 12px; color: var(--sub); font-weight: 700; }
+.keys { display: flex; gap: 12px; margin-top: 10px; }
+#log {
+  margin-top: 14px; min-height: 88px; font-size: 13px; line-height: 1.7;
+  color: var(--sub); border-top: 2px dashed #c8a878; padding-top: 10px;
+}
+#log div:first-child { color: var(--ink); font-weight: 700; }
+.hint { margin-top: 12px; font-size: 12px; color: var(--sub); line-height: 1.8; }
+
+/* ---------- 方向键（手机） ---------- */
+#dpad { display: none; margin-top: 22px; text-align: center; }
+#dpad button {
+  width: 62px; height: 56px; margin: 3px;
+  font-size: 22px; color: #fff; border: 3px solid var(--wood-d);
+  border-radius: 8px; background: var(--wood); cursor: pointer;
+  box-shadow: 0 4px 0 var(--wood-d);
+}
+#dpad button:active { transform: translateY(3px); box-shadow: none; }
+
+/* ---------- 内容弹窗 ---------- */
+#modal {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(30, 18, 10, .6);
+  display: none; align-items: center; justify-content: center;
+  padding: 30px;
+}
+#modal.on { display: flex; }
+.modal-panel {
+  width: min(880px, 92vw); max-height: 82vh;
+  padding: 26px 30px; overflow-y: auto;
+}
+.modal-head { display: flex; align-items: center; gap: 18px; }
+.modal-head .chip { background: var(--ac, var(--wood)); }
+#mtitle { font-family: "PixelBit"; font-size: 34px; flex: 1; }
+#mclose {
+  border: 3px solid var(--wood-d); background: #e06050; color: #fff;
+  width: 36px; height: 36px; border-radius: 6px; font-size: 17px;
+  cursor: pointer; box-shadow: 0 3px 0 var(--wood-d);
+}
+#mbody { margin-top: 18px; }
+#mbody .mlead { font-size: 17px; line-height: 1.8; }
+#mbody .mlead b { color: var(--acd, var(--wood-d)); }
+.mimgs {
+  margin-top: 18px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}
+.mimgs .stk::after { background: var(--tape, rgba(180, 106, 50, .45)); }
+.mimgs .cap { font-size: 13px; }
+.npctalk { display: flex; gap: 22px; align-items: flex-start; }
+.npctalk img { height: 170px; flex-shrink: 0; }
+.npctalk .mlead { flex: 1; margin-top: 10px; }
+
+@media (max-width: 900px) {
+  #game { flex-direction: column; align-items: center; }
+  #board { width: 88vw; height: 88vw; }
+  .cell, .cell img, #player { width: calc(88vw / 11); height: calc(88vw / 11); }
+  #side { width: 88vw; }
+  #dpad { display: block; }
+}
+
+
+/* ---------- 出生点箭头 ---------- */
+.parrow {
+  position: absolute; z-index: 6; height: 40px;
+  display: flex; align-items: flex-start; justify-content: center;
+  pointer-events: none;
+  animation: arrowbob .55s ease-in-out infinite alternate;
+}
+.parrow::after {
+  content: ""; width: 0; height: 0;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 20px solid var(--yellow);
+  filter: drop-shadow(0 3px 0 var(--wood-d));
+}
+@keyframes arrowbob { from { transform: translateY(0); } to { transform: translateY(9px); } }
+
+/* ---------- 开场介绍 ---------- */
+#intro { position: fixed; inset: 0; background: rgba(20,18,30,.75); z-index: 15; display: none; align-items: center; justify-content: center; }
+#intro.on { display: flex; }
+.intro-inner { display: flex; align-items: flex-end; gap: 28px; padding: 0 20px; }
+.intro-girl { height: 400px; image-rendering: pixelated; filter: drop-shadow(0 8px 0 rgba(0,0,0,.35)); animation: bob 2.4s infinite ease-in-out; }
+.intro-bubble { position: relative; max-width: 520px; background: #fff3d6; border: 4px solid #6f4a20; border-radius: 8px; box-shadow: inset 0 0 0 3px #d9b97e, 0 12px 0 rgba(0,0,0,.35); padding: 26px 28px 22px; margin-bottom: 60px; }
+.intro-bubble::before { content: ""; position: absolute; left: -30px; bottom: 60px; border: 15px solid transparent; border-right-color: #6f4a20; }
+.intro-bubble::after { content: ""; position: absolute; left: -20px; bottom: 64px; border: 11px solid transparent; border-right-color: #fff3d6; }
+.intro-bubble p { font-size: 15px; color: #5a4025; line-height: 2; }
+.intro-bubble p + p { margin-top: 14px; padding-top: 14px; border-top: 2px dashed #d9b97e; }
+.intro-bubble b { color: #de6c86; }
+.intro-bubble button { margin-top: 18px; font-family: inherit; font-size: 17px; padding: 12px 34px; background: linear-gradient(#8f6a3a,#6f4a20); color: #ffe9c0; border: 3px solid #3d2a10; border-radius: 6px; cursor: pointer; box-shadow: 0 4px 0 #3d2a10; }
+.intro-bubble button:active { transform: translateY(4px); box-shadow: none; }
+@media (max-width: 760px) { .intro-girl { height: 260px } .intro-inner { flex-direction: column; align-items: center } .intro-bubble { margin-bottom: 0 } .intro-bubble::before, .intro-bubble::after { display: none } }
+
+/* ---------- 玩法说明 ---------- */
+#guide {
+  position: fixed; inset: 0; z-index: 55; display: none;
+  background: rgba(30, 18, 10, .72);
+  align-items: center; justify-content: center; padding: 24px;
+}
+#guide.on { display: flex; }
+.guide-panel { width: min(620px, 92vw); padding: 30px 34px; }
+.guide-panel h2 { font-family: "PixelBit"; font-size: 36px; text-align: center; margin-bottom: 18px; }
+.guide-panel .gr {
+  display: flex; align-items: center; gap: 16px;
+  background: #fae6be; border-radius: 6px; padding: 9px 14px; margin-top: 10px;
+  font-size: 15px; line-height: 1.55;
+}
+.guide-panel .gr img { width: 34px; height: 34px; image-rendering: pixelated; flex-shrink: 0; }
+.guide-panel .gr img.npcg { width: 40px; height: 44px; }
+.guide-panel .gr b { color: #b0385a; }
+#btn_go {
+  display: block; margin: 22px auto 0;
+  border: none; cursor: pointer;
+  font-family: "PixelBit"; font-size: 27px; color: #fff;
+  text-shadow: 2px 2px 0 var(--wood-d);
+  background: #6eae46; padding: 11px 46px; border-radius: 5px;
+  border: 3px solid var(--wood-d); outline: 5px solid var(--wood);
+  box-shadow: 0 0 0 8px var(--wood-d);
+}

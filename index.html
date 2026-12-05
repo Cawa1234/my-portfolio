@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人生攻略解锁中 · 黄希悦作品集</title>
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="tower.css?v=5">
+</head>
+<body class="tower-body">
+
+<!-- ======== 标题画面 ======== -->
+<div id="title" class="on">
+  <div class="title-inner">
+    <h1 class="big-title">人 生 攻 略 解 锁 中 ···</h1>
+    <p class="panel title-sub">黄希悦 · 作品集 —— 爬塔收集我的四年<span class="rv l"></span><span class="rv r"></span></p>
+    <button id="btn_start" class="panel btn-big">开 始 游 戏<span class="rv l"></span><span class="rv r"></span></button>
+    <a class="btn-link" href="gallery.html">→ 图鉴模式（不玩游戏直接看）</a>
+    <div class="girls-row">
+      <img src="assets/ai/ai_g_twin.png" alt="">
+      <img src="assets/ai/ai_g_star.png" alt="">
+      <img src="assets/ai/ai_g_bob.png" alt="">
+      <img src="assets/ai/ai_g_long.png" alt="">
+    </div>
+  </div>
+</div>
+
+<!-- ======== 开场介绍 ======== -->
+<div id="intro">
+  <div class="intro-inner">
+    <img class="intro-girl" src="assets/tiles/hero_big.png" alt="">
+    <div class="intro-bubble">
+      <p>你好，我是<b>黄希悦</b>！很高兴能与你度过接下来的旅程，让我们一起踏上这场未知的探索之旅吧！</p>
+      <p>这座塔一共有<b>四层</b>，每一层都封存着我的一段经历——<b>活动策划执行、内容创意策划、视觉设计、新媒体运营</b>。沿途的门、怪物和伙伴，都是等待解锁的<b>经历片段</b>。集齐它们，就拼出了完整的我！</p>
+      <button id="btn_intro">继续 ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== 玩法说明 ======== -->
+<div id="guide">
+  <div class="panel guide-panel"><span class="rv l"></span><span class="rv r"></span>
+    <h2>玩 法 说 明</h2>
+    <div class="gr"><img src="assets/tiles/player.png"><span><b>方向键 / WASD</b> 移动小勇者，在塔里四处探索</span></div>
+    <div class="gr"><img src="assets/tiles/door_y.png"><span>撞开<b>黄 / 蓝 / 红门</b> → 查看对应章节的<b>作品内容</b>（需要先捡到同色钥匙）</span></div>
+    <div class="gr"><img src="assets/tiles/m_slime.png"><span>撞<b>怪物</b> → 打赢后解锁一段<b>经历故事</b>；打不过就先捡宝石剑盾发育</span></div>
+    <div class="gr"><img class="npcg" src="assets/ai/ai_g_twin.png"><span>撞<b>NPC 小姐姐</b> → 听她们讲这一层是什么</span></div>
+    <div class="gr"><img src="assets/tiles/stairs_up.png"><span>踩<b>楼梯</b>上楼，黄色台阶可以<b>回到上一层</b></span></div>
+    <div class="gr"><img src="assets/tiles/gem_r.png"><span>目标：一路爬到 <b>4F</b> 打败魔王通关！图片可点开放大，视频可点击播放</span></div>
+    <button id="btn_go">进入塔内 ▶</button>
+  </div>
+</div>
+
+<!-- ======== 游戏主界面 ======== -->
+<main id="game">
+  <div id="board"></div>
+
+  <aside id="side">
+    <div class="panel hudbox"><span class="rv l"></span><span class="rv r"></span>
+      <div id="floorname">1F · 活动策划执行</div>
+      <div class="hpbar"><div id="hpfill"></div><span id="hpnum">200/200</span></div>
+      <div class="stats">
+        <div><img src="assets/tiles/sword.png"><b id="stat_atk">12</b><span>攻击</span></div>
+        <div><img src="assets/tiles/shield.png"><b id="stat_def">8</b><span>防御</span></div>
+        <div><img src="assets/tiles/coin.png"><b id="stat_gold">0</b><span>金币</span></div>
+      </div>
+      <div class="keys">
+        <div><img src="assets/tiles/key_y.png"><b id="ky">0</b></div>
+        <div><img src="assets/tiles/key_b.png"><b id="kb">0</b></div>
+        <div><img src="assets/tiles/key_r.png"><b id="kr">0</b></div>
+      </div>
+      <div id="log"></div>
+      <div class="hint">方向键 / WASD 移动 · ESC 关闭弹窗<br>撞门看作品 · 撞怪看故事 · 撞 NPC 聊天</div>
+    </div>
+    <div id="dpad">
+      <button data-k="ArrowUp">▲</button>
+      <div><button data-k="ArrowLeft">◀</button><button data-k="ArrowDown">▼</button><button data-k="ArrowRight">▶</button></div>
+    </div>
+  </aside>
+</main>
+<script src="lightbox.js?v=5"></script>
+
+<!-- ======== 内容弹窗 ======== -->
+<div id="modal">
+  <div class="panel modal-panel"><span class="rv l"></span><span class="rv r"></span>
+    <div class="modal-head"><span class="chip" id="mtag">MISSION</span><span id="mtitle"></span><button id="mclose">✕</button></div>
+    <div id="mbody"></div>
+  </div>
+</div>
+
+<script src="tower.js?v=5"></script>
+</body>
+</html>

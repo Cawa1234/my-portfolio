@@ -1,0 +1,10 @@
+把音频文件按下面的名字放进这个文件夹即可自动生效（mp3 或 wav 都行，bgm 建议 mp3）：
+  bgm.mp3     循环背景音乐
+  pickup.mp3  拾取钥匙/宝石/道具
+  door.mp3    开门
+  fight.mp3   战斗
+  stair.mp3   上楼
+  talk.mp3    NPC 对话
+  win.mp3     通关
+  bump.mp3    撞墙
+没有文件时会用合成的 8-bit 音代替，不会出现报错。
